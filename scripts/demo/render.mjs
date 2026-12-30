@@ -13,7 +13,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '../..'), assets = join(root, 'assets');
-const template = readFileSync(join(root, 'plugins/yearly-resolution/skills/yearly-resolution/assets/board-template.html'), 'utf8');
+const template = readFileSync(join(root, 'plugins/new-year-resolution/skills/new-year-resolution/assets/board-template.html'), 'utf8');
 const sample = JSON.parse(readFileSync(join(here, '../board-sample.json'), 'utf8'));
 delete sample.preview;
 
@@ -47,7 +47,7 @@ if (args[0] === '--stills') {
   for (const [view, name] of [['vision', 'vision-board'], ['scorecard', 'scorecard']]) {
     await still.click('#tab-' + view);
     await still.evaluate(() => document.activeElement.blur());
-    await still.screenshot({ path: join(assets, `yearly-resolution-${name}.png`) });
+    await still.screenshot({ path: join(assets, `new-year-resolution-${name}.png`) });
   }
 }
 if (!args.length) {
@@ -60,10 +60,10 @@ if (!args.length) {
       await page.screenshot({ path: join(dir, String(i).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 95 });
     }
   }));
-  const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]), mp4 = join(assets, 'yearly-resolution-demo.mp4');
+  const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]), mp4 = join(assets, 'new-year-resolution-demo.mp4');
   ff('-framerate', String(fps), '-i', join(dir, '%05d.jpg'), '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-tune', 'animation', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', mp4);
   // From the frames, not the video: video noise makes flat colours flicker and the GIF much bigger.
-  ff('-framerate', String(fps), '-i', join(dir, '%05d.jpg'), '-vf', 'fps=12,scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', join(assets, 'yearly-resolution-demo.gif'));
+  ff('-framerate', String(fps), '-i', join(dir, '%05d.jpg'), '-vf', 'fps=12,scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', join(assets, 'new-year-resolution-demo.gif'));
   rmSync(dir, { recursive: true });
   console.log(`Wrote ${total} frames, ${total / fps} seconds`);
 }

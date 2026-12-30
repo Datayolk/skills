@@ -1,9 +1,9 @@
 ---
-name: yearly-resolution
+name: new-year-resolution
 description: Helps someone set yearly goals like an understanding friend, by asking questions until the goals are clear (grill-me style) or by turning their own story of the year into SMART goals. Writes a resolution they can follow - project goals with a finish line, time goals, money goals, a strategy for each goal, a one-page scoreboard, a weekly and monthly review system, and if wanted a private vision board and scorecard page. Also reviews an existing resolution and runs the weekly, monthly or quarterly check-in, with numbers read from connected apps if wanted. Use it whenever someone mentions a New Year's resolution, yearly goals, annual planning, goal setting, a goal tracker, a vision board or scorecard for their own goals, "am I on track this year", or asks if their goals are clear, even if they never say SMART. Thai triggers include ตั้งเป้าหมายปีใหม่, เป้าหมายปีนี้, วางแผนปีหน้า, รีวิวเป้าหมาย, ทบทวนเป้าหมายประจำเดือน. Not for company OKRs, a single to-do list or a one-off project plan.
 ---
 
-# Yearly Resolution
+# New Year Resolution
 
 Help one person turn wishes into a resolution they still use in December. Most resolutions fail because nobody looks at them after January, or because they say what to want and not what to do. So the finished note needs four things:
 

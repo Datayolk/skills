@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 here = Path(__file__).resolve().parent
-assets = here.parent / "plugins/yearly-resolution/skills/yearly-resolution/assets"
+assets = here.parent / "plugins/new-year-resolution/skills/new-year-resolution/assets"
 
 sample = json.loads((here / "board-sample.json").read_text(encoding="utf-8"))
 block = json.dumps(sample, ensure_ascii=False, indent=2).replace("<", "\\u003c")

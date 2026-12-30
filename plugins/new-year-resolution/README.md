@@ -1,6 +1,6 @@
-![Yearly Resolution: set goals with a friend who gets it, in Claude Code](../../assets/yearly-resolution-cover.png)
+![New Year Resolution: set goals with a friend who gets it, in Claude Code](../../assets/new-year-resolution-cover.png)
 
-# Yearly Resolution
+# New Year Resolution
 
 Set yearly goals with a friend who gets it. Tell Claude about the year you want, and get goals you can measure, a way to reach each one, and a simple page you can still use in December.
 
@@ -10,16 +10,16 @@ Set yearly goals with a friend who gets it. Tell Claude about the year you want,
 
 1. **Switch to Claude Code** in Claude Desktop
 2. **Paste one message** to install the skill
-3. **Start a new session and type `/yearly-resolution`,** so Claude uses this skill and not another one
+3. **Start a new session and type `/new-year-resolution`,** so Claude uses this skill and not another one
 4. **Try Grill mode,** or tell the story of your year
 5. **Get a plan** you can measure
 6. **See it as a [Vision board and Scorecard](#see-your-year-as-a-board)**
 7. **Schedule your check-in**
 8. **Claude comes back** each time, asks how it's going, and updates your Scorecard
 
-![Walkthrough: switch to Claude Code, install with one message, type /yearly-resolution, answer questions in Grill mode, get a plan, see it as a vision board, schedule a monthly check-in, then Claude asks about progress and fills in the scorecard](../../assets/yearly-resolution-demo.gif)
+![Walkthrough: switch to Claude Code, install with one message, type /new-year-resolution, answer questions in Grill mode, get a plan, see it as a vision board, schedule a monthly check-in, then Claude asks about progress and fills in the scorecard](../../assets/new-year-resolution-demo.gif)
 
-[Watch it as a video](../../assets/yearly-resolution-demo.mp4) (73 seconds, no sound). The chat screens are illustrations with steps shortened. The board is a real one, and Nina is a made-up person.
+[Watch it as a video](../../assets/new-year-resolution-demo.mp4) (73 seconds, no sound). The chat screens are illustrations with steps shortened. The board is a real one, and Nina is a made-up person.
 
 ## See your year as a board
 
@@ -27,13 +27,13 @@ Once your plan is saved, Claude can turn it into two views on one page. They fit
 
 **Vision board:** one tile per goal, with one big number and why it matters to you.
 
-![Nina's vision board: seven tiles in aqua, teal, coral and blue with huge numbers, such as 24-30K saved this year and 8-12 classes a month](../../assets/yearly-resolution-vision-board.png)
+![Nina's vision board: seven tiles in aqua, teal, coral and blue with huge numbers, such as 24-30K saved this year and 8-12 classes a month](../../assets/new-year-resolution-vision-board.png)
 
 **Scorecard:** where each goal is now, and how each month went. Teal met that month's share, coral didn't.
 
-![Nina's scorecard after March: a total for each goal, then a month-by-month table in teal and coral](../../assets/yearly-resolution-scorecard.png)
+![Nina's scorecard after March: a total for each goal, then a month-by-month table in teal and coral](../../assets/new-year-resolution-scorecard.png)
 
-These are filled in for Nina, a made-up person. To try the page yourself, ask Claude `Show me an example board`, or download [`board-preview.html`](skills/yearly-resolution/assets/board-preview.html) and open it in a browser. Nothing extra to install.
+These are filled in for Nina, a made-up person. To try the page yourself, ask Claude `Show me an example board`, or download [`board-preview.html`](skills/new-year-resolution/assets/board-preview.html) and open it in a browser. Nothing extra to install.
 
 The headline font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (SIL Open Font License).
 
@@ -46,17 +46,17 @@ No terminal needed, but you do need to **switch to Claude Code**. This install m
 3. Copy this, paste it into the message box, and send it:
 
    ```
-   Install the yearly-resolution skill from https://github.com/Datayolk/skills into my ~/.claude/skills/yearly-resolution folder
+   Install the new-year-resolution skill from https://github.com/Datayolk/skills into my ~/.claude/skills/new-year-resolution folder
    ```
 
 4. Approve the steps when Claude asks.
 5. Start a new session, choose the folder where you want to keep your goals, and type:
 
    ```
-   /yearly-resolution Help me set my goals for 2027
+   /new-year-resolution Help me set my goals for 2027
    ```
 
-Starting with `/yearly-resolution` tells Claude to use this skill, even if you have others for goals or planning. Claude replies in the language you write in, so Thai works too: `/yearly-resolution ช่วยตั้งเป้าหมายปี 2027 หน่อย`
+Starting with `/new-year-resolution` tells Claude to use this skill, even if you have others for goals or planning. Claude replies in the language you write in, so Thai works too: `/new-year-resolution ช่วยตั้งเป้าหมายปี 2027 หน่อย`
 
 The same message works in Claude Code in your terminal.
 
@@ -69,7 +69,7 @@ The message above installs the skill on your computer, for Claude Code. To use i
 
 1. Select **Plugins** in the sidebar. If you see **Customize** instead, select it, then **Plugins**.
 2. Select **Add**, then **Add marketplace**, and paste `Datayolk/skills`.
-3. Find **yearly-resolution** and select **Add**.
+3. Find **new-year-resolution** and select **Add**.
 4. Start a new chat.
 
 On a work account, an admin may have turned off adding marketplaces.
@@ -82,10 +82,10 @@ On a work account, an admin may have turned off adding marketplaces.
 <br>
 
 ```bash
-claude plugin marketplace add Datayolk/skills && claude plugin install yearly-resolution@datayolk
+claude plugin marketplace add Datayolk/skills && claude plugin install new-year-resolution@datayolk
 ```
 
-Installed this way, the command is `/yearly-resolution:yearly-resolution`. Type `/yearly` and pick it from the list.
+Installed this way, the command is `/new-year-resolution:new-year-resolution`. Type `/new-year` and pick it from the list.
 
 </details>
 
@@ -97,22 +97,22 @@ Installed this way, the command is `/yearly-resolution:yearly-resolution`. Type 
 To update, send:
 
 ```
-Update my yearly-resolution skill in ~/.claude/skills/yearly-resolution from https://github.com/Datayolk/skills
+Update my new-year-resolution skill in ~/.claude/skills/new-year-resolution from https://github.com/Datayolk/skills
 ```
 
 | Problem | Try this |
 | --- | --- |
-| Claude answers without using the skill | Start a new session, then type `/yearly-resolution` |
-| `/yearly-resolution` isn't in the list | Check that `SKILL.md` is directly inside `~/.claude/skills/yearly-resolution` |
+| Claude answers without using the skill | Start a new session, then type `/new-year-resolution` |
+| `/new-year-resolution` isn't in the list | Check that `SKILL.md` is directly inside `~/.claude/skills/new-year-resolution` |
 | It works in Code but not in Chat | Chat needs its own install. See the steps above |
 
-**Where the files are:** the skill is the folder [`skills/yearly-resolution`](skills/yearly-resolution). Copy all of it, including `assets` and `references`.
+**Where the files are:** the skill is the folder [`skills/new-year-resolution`](skills/new-year-resolution). Copy all of it, including `assets` and `references`.
 
 </details>
 
 ## What to say
 
-In a new session, type `/yearly-resolution` first, then your message. For example: `/yearly-resolution Check in on my goals for this month`.
+In a new session, type `/new-year-resolution` first, then your message. For example: `/new-year-resolution Check in on my goals for this month`.
 
 | You want to | Type |
 | --- | --- |
@@ -198,7 +198,7 @@ At each check-in you see the numbers and can correct them before they are saved.
 - **A vision board and scorecard page (optional):** choose either, both or neither. It is private, and your check-ins keep it up to date
 - **Review forms:** weekly, monthly and quarterly
 
-See a [full example](skills/yearly-resolution/references/example.md) from Nina, a made-up person.
+See a [full example](skills/new-year-resolution/references/example.md) from Nina, a made-up person.
 
 ## Good to know
 

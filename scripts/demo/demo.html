@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse;font-size:28px}td,th{border:2px solid 
 <div id="board"><div class="bar"><div class="lights" style="top:20px"><i style="background:#ed6a5e"></i><i style="background:#f4bf4f"></i><i style="background:#61c554"></i></div><span></span></div></div>
 <svg id="cursor" viewBox="0 0 22 28"><path d="M2 2v20l5-4.6 3.6 8 3.6-1.6-3.5-7.8H18z" fill="#1a1a1a" stroke="#fff" stroke-width="1.6"/></svg>
 <div class="card" id="intro"><h1>Plan your year<br>in one chat.</h1><p>A free skill for Claude Code in Claude Desktop</p></div>
-<div class="card" id="outro"><h1>Miss a month?<br>Start again from today.</h1><p class="tag">Yearly Resolution, free from Datayolk</p></div>
+<div class="card" id="outro"><h1>Miss a month?<br>Start again from today.</h1><p class="tag">New Year Resolution, free from Datayolk</p></div>
 <script>
 const I = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const NAV = [['New','M12 5v14M5 12h14'],['Search','M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 15l5 5'],['Projects','M4 10h16v10H4zM6 6h12M8 3h8'],['Your library','M4 4h4v16H4zM8 4h4v16H8zM14 5l4-1 3 15-4 1z'],['Plugins','M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4'],['Scheduled','M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2']];
@@ -68,7 +68,7 @@ const CHIPS = `<span>${I('M3 6h6l2 3h10v10H3z')}My goals</span><span>${I('M5 5h1
 
 const END = 72.5, INTRO = 2.6, OUTRO = 69.3;
 // When each step's heading starts.
-const STEPS = [[INTRO,'Switch to Claude Code'],[5.6,'Paste one message to install'],[12.6,'Start with /yearly-resolution'],[18,'Try Grill mode'],[30.4,'Get a plan you can measure'],[35.4,'See it as a vision board'],[45.6,'Schedule your check-in'],[52,'Claude comes back every month']];
+const STEPS = [[INTRO,'Switch to Claude Code'],[5.6,'Paste one message to install'],[12.6,'Start with /new-year-resolution'],[18,'Try Grill mode'],[30.4,'Get a plan you can measure'],[35.4,'See it as a vision board'],[45.6,'Schedule your check-in'],[52,'Claude comes back every month']];
 
 const user = (at, text) => ({ at, cls: 'user', html: `<span>${text}</span>` });
 const say = (at, html) => ({ at, cls: '', html });
@@ -76,16 +76,16 @@ const opts = (at, pick, ...names) => ({ at, cls: 'opts', html: names.map((n, i) 
 const pill = (at, text) => ({ at, cls: 'pill', html: `<span>${text}</span>` });
 const done = (at, text) => ({ at, cls: 'done', html: `<span>✓ ${text}</span>` });
 const q = (at, n, text) => ({ at, cls: 'q', html: `<b>${n}</b>${text}` });
-const INSTALL = 'Install the yearly-resolution skill from https://github.com/Datayolk/skills into my ~/.claude/skills/yearly-resolution folder';
+const INSTALL = 'Install the new-year-resolution skill from https://github.com/Datayolk/skills into my ~/.claude/skills/new-year-resolution folder';
 
 // from: when the scene starts. type: [start, end, text, sent]. msgs: what appears in the chat.
 const SCENES = [
   { from: INTRO, name: 'New chat', mode: 'chat', blank: 'How can I help you today?', list: [] },
   { from: 5.1, name: 'New session', blank: 'Describe a task or ask a question', list: [], group: true, type: [6.4, 8.8, INSTALL, 9.5] },
-  { from: 9.5, name: 'Install skill', list: ['Install skill'], msgs: [user(9.5, INSTALL), say(10.5, '✓ Installed <strong>yearly-resolution</strong>.<br>Start a new session to use it.')] },
-  { from: 12.9, name: 'New session', blank: 'Describe a task or ask a question', list: ['Install skill'], isNew: true, type: [13.7, 16.5, '/yearly-resolution Help me set my goals for 2027', 17.6] },
+  { from: 9.5, name: 'Install skill', list: ['Install skill'], msgs: [user(9.5, INSTALL), say(10.5, '✓ Installed <strong>new-year-resolution</strong>.<br>Start a new session to use it.')] },
+  { from: 12.9, name: 'New session', blank: 'Describe a task or ask a question', list: ['Install skill'], isNew: true, type: [13.7, 16.5, '/new-year-resolution Help me set my goals for 2027', 17.6] },
   { from: 17.6, name: 'My 2027 goals', list: ['My 2027 goals', 'Install skill'], type: [23.6, 25.2, "Yes to 1 and 2. For 3, I skip when I'm tired.", 25.9], msgs: [
-    user(17.6, '/yearly-resolution Help me set my goals for 2027'),
+    user(17.6, '/new-year-resolution Help me set my goals for 2027'),
     say(18.4, 'Love that. No pressure to get this perfect, you can restart any time. How do you want to start?'),
     opts(18.8, 20.4, 'Grill me', 'Let me tell you'),
     say(21, '<strong>Exercise first.</strong> Three quick ones:'),
