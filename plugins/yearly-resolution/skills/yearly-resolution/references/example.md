@@ -46,5 +46,18 @@ Learning Spanish. Moving flat.
 | Exercise | 8-12 sessions | 96-144 sessions | A 15-minute walk |
 | Savings | 2,500 | 24,000-30,000 | Half next payday |
 
+## My data sources
+
+| Goal | App | What counts | Tested on |
+| --- | --- | --- | --- |
+| Exercise | Google Calendar, "Personal" | Events with "class" or "gym" in the title, not cancelled | 2 January |
+
+Goals not listed here: I give the number myself.
+
+## Example of a check-in with a data source
+"Hi Nina! Your calendar shows 9 exercise sessions in January. Does that look right, or did any not make it in there? And roughly how did drawing and saving go?"
+
+Nina says one class was never added, so the log says: `Exercise: 10 (Google Calendar, corrected from 9)`.
+
 ## Example of a monthly decision
 March: Nina did all 4 sessions but finished only 1 piece. She did the action and the result didn't move, so she keeps the goal and changes the strategy: smaller pieces, one per Saturday.
