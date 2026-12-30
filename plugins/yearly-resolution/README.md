@@ -1,4 +1,4 @@
-![Yearly Resolution: set goals with a friend who gets it, in one Claude chat](../../assets/yearly-resolution-cover.png)
+![Yearly Resolution: set goals with a friend who gets it, in Claude Code](../../assets/yearly-resolution-cover.png)
 
 # Yearly Resolution
 
@@ -8,17 +8,22 @@ Set yearly goals with a friend who gets it. Tell Claude about the year you want,
 
 ## How it works
 
-Paste one message, talk about your year, get a plan, then schedule your check-in.
+1. **Switch to Claude Code** in Claude Desktop
+2. **Paste one message** to install the skill
+3. **Try Grill mode,** or tell the story of your year
+4. **Get a plan** you can measure
+5. **Schedule your check-in**
+6. **Claude comes back** each time and asks how it's going
 
-![Walkthrough: install with one message, chat about your year, get a scoreboard, schedule a monthly check-in](../../assets/yearly-resolution-demo.gif)
+![Walkthrough: switch to Claude Code, install with one message, answer questions in Grill mode, get a scoreboard, schedule a monthly check-in, then Claude asks about progress each month](../../assets/yearly-resolution-demo.gif)
 
-[Watch it as a video](../../assets/yearly-resolution-demo.mp4) (36 seconds, no sound). The screens are illustrations with steps shortened, and the person is made up.
+[Watch it as a video](../../assets/yearly-resolution-demo.mp4) (1 minute, no sound). The screens are illustrations with steps shortened, and the person is made up.
 
 ## Install in Claude Desktop
 
-No terminal needed. Claude installs it for you.
+No terminal needed, but you do need to **switch to Claude Code**. This install message doesn't work in Chat or Cowork.
 
-1. Open Claude Desktop and select the code icon (`</>`) at the top of the sidebar. In some versions it's a tab called **Code**.
+1. Open Claude Desktop and switch to Claude Code: select the code icon (`</>`) at the top of the sidebar. In some versions it's a tab called **Code**.
 2. Under the message box, pick any folder and choose **Local**. A cloud session won't keep the skill.
 3. Copy this, paste it into the message box, and send it:
 
@@ -99,7 +104,7 @@ For the last two, attach or paste your resolution.
 
 ### 1. Two ways to start
 
-- **Ask me:** Claude asks short sets of questions with suggested answers, and keeps going until the picture is clear. Good when you don't know where to begin.
+- **Grill mode:** choose **Grill me**, and Claude asks short sets of questions with suggested answers until each goal is clear. It's curious, not harsh. Good when you don't know where to begin.
 - **Let me tell you:** describe what you want to be proud of in December, or how you want to spend the year. Claude turns it into goals and asks only about what is missing.
 
 You can switch at any time. Skip any optional question, and it won't be asked again.
@@ -136,6 +141,8 @@ Claude looks at whether you have the time and money, whether the numbers add up,
 ### 6. Check-ins you choose, using Claude Schedule
 
 When your plan is ready, choose **Schedule monthly check-in**, weekly and monthly, your own rhythm, or no schedule. Claude shows you the day and time, and creates the scheduled task after you say yes.
+
+Each time, Claude opens a new session, reads your plan, and asks how it went. You answer with rough numbers, and it updates your scoreboard and suggests one change. If you missed a month, you start again from today.
 
 - **Weekly:** 5 minutes, three questions
 - **Monthly:** 20 minutes, fill in the scoreboard and choose one change

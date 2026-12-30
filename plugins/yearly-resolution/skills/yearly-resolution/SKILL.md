@@ -43,14 +43,14 @@ Offer both at the start, in one short message:
 
 | Way | Good for | How it goes |
 | --- | --- | --- |
-| **A. Ask me** | People who think by talking | You ask, they answer, until the picture is clear |
+| **A. Grill me** | People who think by talking | You ask, they answer, until the picture is clear |
 | **B. Let me tell you** | People who already have a picture, or like writing | They describe the year freely, you turn it into goals |
 
 If they already wrote a long description, they have chosen B: don't ask. They can switch at any time. If one way stalls, suggest the other.
 
-### Way A: Ask me
+### Way A: Grill me
 
-This is an interview in the style of "grill me": keep going until you both understand the goal the same way.
+Offer it by the name "Grill me", because people look for it, and make clear it is friendly. Keep going until you both understand the goal the same way.
 
 - Ask several questions in one round when they belong together, usually 2-5 about the same goal. Ask one alone when its answer decides what comes next. If they prefer one by one, or all at once, do that.
 - Number the questions so they can answer in any order, and mark the optional ones.
@@ -190,6 +190,7 @@ If they choose a schedule, suggest a day and time they can accept or change, suc
 
 - Prefer Claude's own scheduled tasks, and use a calendar tool if there are none. Repeat back what you will create, and create it once they agree. Each check-in starts a new session with no memory of this one, so its instructions must include where the resolution is saved, the questions to ask, and to use this skill.
 - For a task that runs on their computer, make sure the resolution is saved in a folder that task can open. Tell them once that it runs only while Claude Desktop is open and the computer is awake.
+- Write the check-in instructions so the new session opens with a short, warm question about the period that just ended ("Hi Nina! How did January go? Rough numbers are fine."), then follows "Run a check-in" below.
 - After creating it, confirm the day and time, and say where to pause or delete it.
 - With neither, give them reminder text to paste into their own calendar.
 - Never say a reminder exists unless you created it.
@@ -203,6 +204,7 @@ They can change or stop it later. If they keep ignoring the check-ins, suggest f
 3. Compare with where they should be by now: yearly target x months passed / 12. For a range, use the minimum. For a project, use the milestone due by now.
 4. Weekly: ask the three questions and stop. Monthly: fill in the scoreboard and use the decision table in step 5.
 5. End with **one** change for the next period. Several at once rarely stick.
+6. Add the results and that change, with the date, to a check-in log next to the resolution. The next check-in starts fresh, so the log is how it knows what happened before.
 
 A miss is information, not failure. Notice what did happen first, then help them restart small, today if they like. If they have been away for weeks or months, welcome them back and start from now: no catching up on missed reviews. After three months of misses on one goal, ask whether it still matters. Dropping it on purpose is a good outcome.
 
