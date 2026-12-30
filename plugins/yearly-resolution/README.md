@@ -10,14 +10,32 @@ Set yearly goals with a friend who gets it. Tell Claude about the year you want,
 
 1. **Switch to Claude Code** in Claude Desktop
 2. **Paste one message** to install the skill
-3. **Try Grill mode,** or tell the story of your year
-4. **Get a plan** you can measure
-5. **Schedule your check-in**
-6. **Claude comes back** each time and asks how it's going
+3. **Start a new session and type `/yearly-resolution`,** so Claude uses this skill and not another one
+4. **Try Grill mode,** or tell the story of your year
+5. **Get a plan** you can measure
+6. **See it as a [Vision board and Scorecard](#see-your-year-as-a-board)**
+7. **Schedule your check-in**
+8. **Claude comes back** each time, asks how it's going, and updates your Scorecard
 
-![Walkthrough: switch to Claude Code, install with one message, answer questions in Grill mode, get a scoreboard, schedule a monthly check-in, then Claude asks about progress each month](../../assets/yearly-resolution-demo.gif)
+![Walkthrough: switch to Claude Code, install with one message, type /yearly-resolution, answer questions in Grill mode, get a plan, see it as a vision board, schedule a monthly check-in, then Claude asks about progress and fills in the scorecard](../../assets/yearly-resolution-demo.gif)
 
-[Watch it as a video](../../assets/yearly-resolution-demo.mp4) (1 minute, no sound). The screens are illustrations with steps shortened, and the person is made up.
+[Watch it as a video](../../assets/yearly-resolution-demo.mp4) (73 seconds, no sound). The chat screens are illustrations with steps shortened. The board is a real one, and Nina is a made-up person.
+
+## See your year as a board
+
+Once your plan is saved, Claude can turn it into two views on one page. They fit however many goals you have, whether you count money, times, books or finished steps.
+
+**Vision board:** one tile per goal, with one big number and why it matters to you.
+
+![Nina's vision board: seven tiles in aqua, teal, coral and blue with huge numbers, such as 24-30K saved this year and 8-12 classes a month](../../assets/yearly-resolution-vision-board.png)
+
+**Scorecard:** where each goal is now, and how each month went. Teal met that month's share, coral didn't.
+
+![Nina's scorecard after March: a total for each goal, then a month-by-month table in teal and coral](../../assets/yearly-resolution-scorecard.png)
+
+These are filled in for Nina, a made-up person. To try the page yourself, ask Claude `Show me an example board`, or download [`board-preview.html`](skills/yearly-resolution/assets/board-preview.html) and open it in a browser. Nothing extra to install.
+
+The headline font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (SIL Open Font License).
 
 ## Install in Claude Desktop
 
@@ -35,10 +53,10 @@ No terminal needed, but you do need to **switch to Claude Code**. This install m
 5. Start a new session, choose the folder where you want to keep your goals, and type:
 
    ```
-   Help me set my goals for 2027
+   /yearly-resolution Help me set my goals for 2027
    ```
 
-You can also type `/yearly-resolution`. Claude replies in the language you write in, so Thai works too: `ช่วยตั้งเป้าหมายปี 2027 หน่อย`
+Starting with `/yearly-resolution` tells Claude to use this skill, even if you have others for goals or planning. Claude replies in the language you write in, so Thai works too: `/yearly-resolution ช่วยตั้งเป้าหมายปี 2027 หน่อย`
 
 The same message works in Claude Code in your terminal.
 
@@ -67,6 +85,8 @@ On a work account, an admin may have turned off adding marketplaces.
 claude plugin marketplace add Datayolk/skills && claude plugin install yearly-resolution@datayolk
 ```
 
+Installed this way, the command is `/yearly-resolution:yearly-resolution`. Type `/yearly` and pick it from the list.
+
 </details>
 
 <details>
@@ -92,13 +112,18 @@ Update my yearly-resolution skill in ~/.claude/skills/yearly-resolution from htt
 
 ## What to say
 
+In a new session, type `/yearly-resolution` first, then your message. For example: `/yearly-resolution Check in on my goals for this month`.
+
 | You want to | Type |
 | --- | --- |
 | Set new goals | `Help me set my goals for 2027` |
 | Check goals you already wrote | `Review my resolution. Is it clear enough?` |
 | Check in | `Check in on my goals for this month` |
+| Fill in numbers from your apps | `Connect my calendar to my goal check-ins` |
+| See an example board | `Show me an example board` |
+| Make a board | `Make a vision board and scorecard from my resolution` |
 
-For the last two, attach or paste your resolution.
+Attach or paste your resolution for everything except setting new goals and seeing the example board.
 
 ## Features
 
@@ -150,16 +175,34 @@ Each time, Claude opens a new session, reads your plan, and asks how it went. Yo
 
 You can see, pause or delete check-ins on the **Scheduled** page in Claude Desktop (look under **More** in the sidebar if you don't see it). A check-in saved on your computer runs only while Claude Desktop is open and the computer is awake. If scheduling isn't available where you use Claude, it writes a reminder for your own calendar.
 
+### 7. A vision board and scorecard, if you want them
+
+After your plan is saved, Claude asks whether you want a **Vision board** (your goals and reasons as cards, with your own photos if you like), a **Scorecard** (each month against where you should be), both or neither. It makes a private page and saves a copy as an HTML file next to your plan. Each check-in updates it. If private pages aren't available on your account, you still get the file.
+
+[See what they look like](#see-your-year-as-a-board).
+
+### 8. Numbers filled in from your apps, if you want
+
+Claude can read some numbers for you at each check-in, using **connectors** in Claude. For example, it can count exercise from your calendar or fitness app, or read savings from your own spreadsheet. You choose which goals.
+
+1. Connect the app in Claude's connectors settings, and sign in there. Never paste a password into the chat.
+2. Agree with Claude on what counts, such as "events with *gym* in the title".
+3. Claude tries it on recent data and shows you what it found.
+
+At each check-in you see the numbers and can correct them before they are saved. Claude is told only to read from your apps, not to change anything. If an app isn't connected or finds nothing, Claude asks you instead of writing zero. Which apps you can connect depends on your Claude account.
+
 ## What you get
 
 - **Your resolution:** goals, strategies, and your story to reread at the end of the year
 - **A one-page scoreboard:** every goal in one table
+- **A vision board and scorecard page (optional):** choose either, both or neither. It is private, and your check-ins keep it up to date
 - **Review forms:** weekly, monthly and quarterly
 
 See a [full example](skills/yearly-resolution/references/example.md) from Nina, a made-up person.
 
 ## Good to know
 
-- No other apps are needed, and Claude replies in the language you write in.
+- No other apps are needed. Connecting one is optional.
+- Claude replies in the language you write in.
 - A resolution is personal. Check what is in it before you share it.
 - It doesn't recommend specific investments, and it doesn't replace a doctor or other professional.

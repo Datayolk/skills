@@ -1,0 +1,133 @@
+{
+  "preview": "Example data. Nina is a made-up person.",
+  "year": 2027,
+  "title": "Nina’s 2027",
+  "line": "Steady health, a first cushion of savings, and one thing I made myself.",
+  "show": {
+    "vision": true,
+    "scorecard": true
+  },
+  "throughMonth": 3,
+  "updated": "2027-04-01",
+  "labels": {},
+  "goals": [
+    {
+      "name": "Savings",
+      "type": "money",
+      "why": "Three months of rent, so I can say no to bad work.",
+      "target": "24,000-30,000",
+      "min": 24000,
+      "max": 30000,
+      "months": {
+        "1": 2500,
+        "2": 1250,
+        "3": 1250
+      },
+      "big": "24–30K",
+      "note": "saved this year"
+    },
+    {
+      "name": "Exercise",
+      "type": "time",
+      "why": "I sleep better and my back stops hurting.",
+      "target": "8-12 a month, 96-144 this year",
+      "unit": "sessions",
+      "min": 96,
+      "max": 144,
+      "months": {
+        "1": 10,
+        "2": 7,
+        "3": 9
+      },
+      "big": "8–12",
+      "note": "classes a month"
+    },
+    {
+      "name": "Eating out",
+      "type": "money",
+      "big": "≤ 300",
+      "note": "a month",
+      "why": "Cooking at home pays for the savings.",
+      "target": "At most 300 a month",
+      "direction": "atMost",
+      "max": 3600,
+      "months": {
+        "1": 280,
+        "2": 340,
+        "3": 260
+      }
+    },
+    {
+      "name": "Dinner with Mum",
+      "type": "time",
+      "big": "2",
+      "note": "a month",
+      "why": "She lights up when I cook.",
+      "target": "2 a month, 24 this year",
+      "unit": "dinners",
+      "min": 24,
+      "max": 24,
+      "months": {
+        "1": 2,
+        "2": 2,
+        "3": 2
+      }
+    },
+    {
+      "name": "Illustration portfolio",
+      "type": "project",
+      "why": "I want freelance work I choose myself.",
+      "target": "Online by 30 June, 12 pieces",
+      "milestones": [
+        {
+          "label": "4 pieces",
+          "due": "2027-02-28",
+          "done": true
+        },
+        {
+          "label": "8 pieces",
+          "due": "2027-04-30",
+          "done": false
+        },
+        {
+          "label": "12 pieces and online",
+          "due": "2027-06-30",
+          "done": false
+        }
+      ],
+      "big": "12",
+      "note": "pieces online by 30 June"
+    },
+    {
+      "name": "Read for fun",
+      "type": "count",
+      "big": "12",
+      "note": "books",
+      "why": "Less phone, more stories.",
+      "target": "12 books",
+      "unit": "books",
+      "min": 12,
+      "max": 12,
+      "months": {
+        "1": 1,
+        "2": 0,
+        "3": 1
+      }
+    },
+    {
+      "name": "Freelance income",
+      "type": "money",
+      "big": "6,000",
+      "note": "from drawing",
+      "why": "Proof that someone will pay for my work.",
+      "target": "6,000 this year",
+      "min": 6000,
+      "max": 6000,
+      "months": {
+        "1": 0,
+        "2": 450,
+        "3": 1200
+      }
+    }
+  ]
+}

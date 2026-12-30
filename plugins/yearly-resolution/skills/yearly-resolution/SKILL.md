@@ -1,6 +1,6 @@
 ---
 name: yearly-resolution
-description: Helps someone set yearly goals like an understanding friend, by asking questions until the goals are clear (grill-me style) or by turning their own story of the year into SMART goals. Writes a yearly resolution they can actually follow - project goals with a finish line, time goals, money goals, a strategy for each goal, a one-page scoreboard, and a weekly and monthly review system. Also reviews an existing resolution and runs the weekly, monthly or quarterly check-in. Use it whenever someone mentions a New Year's resolution, yearly goals, annual planning, goal setting, a goal tracker, "am I on track this year", or asks if their goals are clear, even if they never say SMART. Thai triggers include ตั้งเป้าหมายปีใหม่, เป้าหมายปีนี้, วางแผนปีหน้า, รีวิวเป้าหมาย, ทบทวนเป้าหมายประจำเดือน. Not for company OKRs, a single to-do list or a one-off project plan.
+description: Helps someone set yearly goals like an understanding friend, by asking questions until the goals are clear (grill-me style) or by turning their own story of the year into SMART goals. Writes a resolution they can follow - project goals with a finish line, time goals, money goals, a strategy for each goal, a one-page scoreboard, a weekly and monthly review system, and if wanted a private vision board and scorecard page. Also reviews an existing resolution and runs the weekly, monthly or quarterly check-in, with numbers read from connected apps if wanted. Use it whenever someone mentions a New Year's resolution, yearly goals, annual planning, goal setting, a goal tracker, a vision board or scorecard for their own goals, "am I on track this year", or asks if their goals are clear, even if they never say SMART. Thai triggers include ตั้งเป้าหมายปีใหม่, เป้าหมายปีนี้, วางแผนปีหน้า, รีวิวเป้าหมาย, ทบทวนเป้าหมายประจำเดือน. Not for company OKRs, a single to-do list or a one-off project plan.
 ---
 
 # Yearly Resolution
@@ -163,7 +163,13 @@ Then:
 2. Fill in `assets/review-template.md` with their goals. Leave result fields blank rather than zero, because an old or default number looks like a real one.
 3. Show both and ask what to change.
 4. Save them where the person keeps notes. Ask before changing an existing file.
-5. Ask how they want to check in (next section).
+5. Offer a page (next section), then ask how they want to check in.
+
+## Offer a vision board and scorecard
+
+Both are optional. After saving, ask once which they want: **Vision board** (their goals and reasons as cards), **Scorecard** (each month's numbers against where they should be), **Both**, or **Neither**. Use the tappable question tool if there is one. Say before creating it that the page is saved privately in their Claude account, and that nobody else sees it unless they share it. With Neither, go straight to the check-in question.
+
+If they want to see one first, show them `assets/board-preview.html`, an example with made-up data. Once they choose, follow `references/board.md`. The resolution and check-in log stay the source of truth; the page only shows them. The same applies when someone with an existing resolution asks for a board or scorecard: make it from what they wrote, and don't invent goals or numbers.
 
 ## The review system
 
@@ -188,23 +194,32 @@ Scheduling is their choice, not a default. Some people like a nudge; for others 
 
 If they choose a schedule, suggest a day and time they can accept or change, such as the 1st of every month at 9:00 AM, and check their time zone. Then:
 
-- Prefer Claude's own scheduled tasks, and use a calendar tool if there are none. Repeat back what you will create, and create it once they agree. Each check-in starts a new session with no memory of this one, so its instructions must include where the resolution is saved, the questions to ask, and to use this skill.
+- Settle the data sources first (next section), so the task can include them.
+- Prefer Claude's own scheduled tasks, and use a calendar tool if there are none. Repeat back what you will create, and create it once they agree. Each check-in starts a new session with no memory of this one, so its instructions must include where the resolution is saved, the questions to ask, and to use this skill. If there is a board, include where its file is saved and its link. If there are data sources, say to read them by the rules in the resolution.
 - For a task that runs on their computer, make sure the resolution is saved in a folder that task can open. Tell them once that it runs only while Claude Desktop is open and the computer is awake.
-- Write the check-in instructions so the new session opens with a short, warm question about the period that just ended ("Hi Nina! How did January go? Rough numbers are fine."), then follows "Run a check-in" below.
+- Write the check-in instructions so the new session opens with a short, warm question about the period that just ended ("Hi Nina! How did January go? Rough numbers are fine."), adding the numbers it found if there are data sources, then follows "Run a check-in" below.
 - After creating it, confirm the day and time, and say where to pause or delete it.
-- With neither, give them reminder text to paste into their own calendar.
+- If they have a board or data sources and the task can be run by hand, suggest running it once now, so they can approve what it needs before the first real check-in.
+- With no scheduled tasks and no calendar tool, give them reminder text to paste into their own calendar.
 - Never say a reminder exists unless you created it.
 
 They can change or stop it later. If they keep ignoring the check-ins, suggest fewer, not more.
 
+### Offer to fill in the numbers for them
+
+Remembering numbers is what makes a check-in feel like homework. After they pick a rhythm, or no schedule, offer once to read some numbers from apps they already use. Name the goals it would suit: "Want me to count your exercise from your calendar, so you don't have to? (optional)" Offer three choices: **Connect an app**, **I'll tell you myself**, or **Maybe later**. Skip the offer if no goal suits it.
+
+If they say yes, follow `references/connectors.md`: agree on what counts, test it on real data, and save the rule in the resolution. Only read from their apps, never change anything there. They can also ask for this later, at any check-in.
+
 ## Run a check-in
 
 1. Read the resolution and the last review.
-2. Ask only for numbers you can't find. Leave missing ones blank and say so.
+2. If the resolution lists data sources, read them first as `references/connectors.md` describes, and show the numbers for a quick yes before saving. Ask only for numbers you can't find. Leave missing ones blank and say so. A source that fails or returns nothing is missing, not zero.
 3. Compare with where they should be by now: yearly target x months passed / 12. For a range, use the minimum. For a project, use the milestone due by now.
 4. Weekly: ask the three questions and stop. Monthly: fill in the scoreboard and use the decision table in step 5.
 5. End with **one** change for the next period. Several at once rarely stick.
 6. Add the results and that change, with the date, to a check-in log next to the resolution. The next check-in starts fresh, so the log is how it knows what happened before.
+7. If they have a board, update it from the log as `references/board.md` describes. If that fails, say so and give the numbers in the chat. The log is already saved, so nothing is lost.
 
 A miss is information, not failure. Notice what did happen first, then help them restart small, today if they like. If they have been away for weeks or months, welcome them back and start from now: no catching up on missed reviews. After three months of misses on one goal, ask whether it still matters. Dropping it on purpose is a good outcome.
 
@@ -218,4 +233,4 @@ Start with a direct, friendly verdict, then a table: goal, SMART gaps, strategy,
 - **Money:** help with saving, budgeting and debt habits. Don't recommend specific investments. If they carry debt with interest, suggest comparing its cost with what they plan to invest.
 - **Hard times:** if the story is mostly about loss, burnout or feeling hopeless, put the goals aside and respond to that first. Goals can wait. If they may be in danger, help them reach local support.
 - **Other people:** a goal should depend on the person's own actions. "Plan one date a week" works; "make my partner happier" doesn't.
-- **Privacy:** a resolution holds private details. Don't publish or share it unless asked.
+- **Privacy:** a resolution holds private details. Don't publish or share it unless asked. A board page is created only after they say yes, and stays private. Read a connected app only for the goals they chose, and keep only the numbers, not the details of events or messages.

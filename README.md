@@ -20,6 +20,7 @@ Free skills for Claude, made by [Datayolk](https://datayolk.net).
 ```
 plugins/
 └── yearly-resolution/    Yearly goals, scoreboard and check-ins
+scripts/                  For maintainers: tests the skill (test-skill.py), rebuilds the board preview, pictures and demo video
 ```
 
 ## Install

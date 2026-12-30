@@ -37,3 +37,18 @@
 - **Weekly:** {day and time}, 5 minutes
 - **Monthly:** {day and time}, 20 minutes, using the scoreboard
 - **Quarterly:** {dates}, judge the strategies
+
+## My data sources
+{Only if they connected an app. Delete this section otherwise. No passwords or sign-in details.}
+
+| Goal | App | What counts | Tested on |
+| --- | --- | --- | --- |
+| {goal} | {app, and which calendar, sheet or list} | {exact rule, and what to leave out} | {date, or "not tested"} |
+
+Goals not listed here: I give the number myself.
+
+## My board
+{Only if they chose one. Delete this section otherwise.}
+- **Shows:** {Vision board, Scorecard, or both}
+- **File:** {path to the HTML file}
+- **Link:** {private page link, or "file only"}
