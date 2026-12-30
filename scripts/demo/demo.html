@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!-- The "How it works" video. render.mjs calls setup() once, then draw(t) for every frame.
+     To change wording or timing, edit the SCENES and STEPS lists. -->
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora&display=block">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#83cdd0;color:#1a1a1a;font:500 32px/1.35 Inter,sans-serif}
+.abs,.scene,.card,#top,#cursor,#board{position:absolute}
+#top{left:90px;right:92px;top:42px;height:82px;display:flex;align-items:center;gap:28px;color:#0f3b40}
+#top b{width:82px;height:82px;border-radius:50%;background:#0f3b40;color:#fff;display:grid;place-items:center;font-size:42px;font-weight:700}
+#top h1{flex:1;font-size:60px;font-weight:800;letter-spacing:-.035em}
+#top span{font-size:26px}
+.card{inset:0;background:#83cdd0;color:#0f3b40;padding:0 120px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.card h1{font-size:136px;line-height:1.05;letter-spacing:-.045em;font-weight:800}
+.card p{font-size:50px;font-weight:600;margin-top:52px}
+.card .tag{background:#0f3b40;color:#fff;border-radius:16px;padding:18px 40px;font-size:46px}
+.scene,#board{left:75px;top:156px;width:1770px;height:888px;border-radius:28px;overflow:hidden;background:#fff}
+#shadow{position:absolute;left:75px;top:156px;width:1770px;height:888px;border-radius:28px;box-shadow:0 24px 60px #0f3b4066}
+.side{position:absolute;inset:0 auto 0 0;width:353px;background:#ebebeb;border-right:1px solid #d8d8d8;font-size:26px}
+.lights{position:absolute;left:24px;top:38px;display:flex;gap:12px}.lights i{width:18px;height:18px;border-radius:50%}
+.mode{position:absolute;right:16px;top:21px;display:flex;background:#d5d5d5;border-radius:12px;padding:3px}
+.mode span{width:54px;height:42px;border-radius:10px;display:grid;place-items:center}
+.mode .on{background:#fff}
+.side svg,.chips svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:absolute;top:80px;left:12px;right:12px}
+.row{height:50px;margin-bottom:4px;border-radius:12px;padding:0 15px;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.row.on{background:#d2d2d2}
+.group{font-size:22px;color:#666;padding:26px 15px 6px}
+.me{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1px solid #d5d5d5;display:flex;align-items:center;gap:14px;padding-left:24px}
+.me b{width:34px;height:34px;border-radius:50%;background:#2a8a90;color:#fff;font-size:19px;display:grid;place-items:center}
+.main{position:absolute;inset:0 0 0 353px}
+.main>.name{position:absolute;left:28px;top:18px;font-size:26px;color:#555}
+.chat{position:absolute;left:66px;right:66px;top:62px;bottom:182px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.msg{flex:none;overflow:hidden}.msg>div{padding:9px 0}
+.user>div{display:flex;justify-content:flex-end}.user span{background:#efefef;border-radius:24px;padding:18px 26px;max-width:1010px}
+.pill>div{display:flex;justify-content:center}.pill span{background:#0f3b40;color:#fff;border-radius:99px;padding:8px 26px;font-size:27px;font-weight:700}
+.opts>div{display:flex;gap:16px}
+.btn{border:2px solid #c9c9c9;border-radius:16px;padding:11px 24px;font-size:29px;font-weight:700;background:#fff}
+.btn.on{background:#83cdd0;border-color:#0f3b40}
+.done span{display:inline-block;background:#dff3f3;border:2px solid #2a8a90;border-radius:16px;padding:14px 24px;font-weight:700}
+.q b{color:#2a8a90;display:inline-block;width:46px}.q em{font-style:normal;background:#dff3f3;border-radius:10px;padding:2px 12px}.q small{font-size:28px;color:#666}
+.q>div{padding:5px 0}
+table{width:100%;border-collapse:collapse;font-size:28px}td,th{border:2px solid #e3e3e3;padding:9px 20px;text-align:left;font-weight:500}th{background:#f6f6f6;font-weight:700}
+.box{position:absolute;border:2px solid #d5d5d5;border-radius:24px;background:#fff;padding:22px 28px;box-shadow:0 4px 14px #0000000d}
+.box .ph{color:#8a8a8a}.box .send{position:absolute;right:16px;bottom:14px;width:50px;height:50px;border-radius:14px;background:#1a1a1a;color:#fff;display:grid;place-items:center}
+.box .send svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chatbox{left:60px;right:55px;bottom:68px;height:108px}
+.chips{position:absolute;display:flex;gap:40px;font-size:27px}.chips span{display:flex;align-items:center;gap:10px}
+.hello{position:absolute;left:0;right:0;top:232px;text-align:center;font:400 66px/1.2 Lora,serif}
+.newbox{left:166px;right:166px;top:334px;height:206px}.newbox .plus{position:absolute;left:28px;bottom:14px;font-size:36px;font-weight:400}
+#board{background:#83cdd0;transform-origin:50% 60%}
+#board .bar{height:58px;background:#ebebeb;display:flex;align-items:center;justify-content:center;font-size:25px;color:#444;position:relative}
+#board iframe{border:0;width:1264px;height:593px;transform:scale(1.4003);transform-origin:0 0;display:block}
+#cursor{left:0;top:0;width:44px;height:56px;filter:drop-shadow(0 2px 3px #0005)}
+</style></head><body>
+<div id="top"><b></b><h1></h1><span>Illustration. Steps shortened.</span></div>
+<div id="shadow"></div><div id="scenes"></div>
+<div id="board"><div class="bar"><div class="lights" style="top:20px"><i style="background:#ed6a5e"></i><i style="background:#f4bf4f"></i><i style="background:#61c554"></i></div><span></span></div></div>
+<svg id="cursor" viewBox="0 0 22 28"><path d="M2 2v20l5-4.6 3.6 8 3.6-1.6-3.5-7.8H18z" fill="#1a1a1a" stroke="#fff" stroke-width="1.6"/></svg>
+<div class="card" id="intro"><h1>Plan your year<br>in one chat.</h1><p>A free skill for Claude Code in Claude Desktop</p></div>
+<div class="card" id="outro"><h1>Miss a month?<br>Start again from today.</h1><p class="tag">Yearly Resolution, free from Datayolk</p></div>
+<script>
+const I = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+const NAV = [['New','M12 5v14M5 12h14'],['Search','M10 4a6 6 0 1 0 0 12a6 6 0 0 0 0-12M15 15l5 5'],['Projects','M4 10h16v10H4zM6 6h12M8 3h8'],['Your library','M4 4h4v16H4zM8 4h4v16H8zM14 5l4-1 3 15-4 1z'],['Plugins','M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4'],['Scheduled','M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2']];
+const SEND = `<i class="send">${I('M12 20V5M5 12l7-7 7 7')}</i>`;
+const CHIPS = `<span>${I('M3 6h6l2 3h10v10H3z')}My goals</span><span>${I('M5 5h14v10H5zM2 19h20')}Local</span>`;
+
+const END = 72.5, INTRO = 2.6, OUTRO = 69.3;
+// When each step's heading starts.
+const STEPS = [[INTRO,'Switch to Claude Code'],[5.6,'Paste one message to install'],[12.6,'Start with /yearly-resolution'],[18,'Try Grill mode'],[30.4,'Get a plan you can measure'],[35.4,'See it as a vision board'],[45.6,'Schedule your check-in'],[52,'Claude comes back every month']];
+
+const user = (at, text) => ({ at, cls: 'user', html: `<span>${text}</span>` });
+const say = (at, html) => ({ at, cls: '', html });
+const opts = (at, pick, ...names) => ({ at, cls: 'opts', html: names.map((n, i) => `<span class="btn"${i === 0 ? ` data-on="${pick}"` : ''}>${n}</span>`).join('') });
+const pill = (at, text) => ({ at, cls: 'pill', html: `<span>${text}</span>` });
+const done = (at, text) => ({ at, cls: 'done', html: `<span>✓ ${text}</span>` });
+const q = (at, n, text) => ({ at, cls: 'q', html: `<b>${n}</b>${text}` });
+const INSTALL = 'Install the yearly-resolution skill from https://github.com/Datayolk/skills into my ~/.claude/skills/yearly-resolution folder';
+
+// from: when the scene starts. type: [start, end, text, sent]. msgs: what appears in the chat.
+const SCENES = [
+  { from: INTRO, name: 'New chat', mode: 'chat', blank: 'How can I help you today?', list: [] },
+  { from: 5.1, name: 'New session', blank: 'Describe a task or ask a question', list: [], group: true, type: [6.4, 8.8, INSTALL, 9.5] },
+  { from: 9.5, name: 'Install skill', list: ['Install skill'], msgs: [user(9.5, INSTALL), say(10.5, '✓ Installed <strong>yearly-resolution</strong>.<br>Start a new session to use it.')] },
+  { from: 12.9, name: 'New session', blank: 'Describe a task or ask a question', list: ['Install skill'], isNew: true, type: [13.7, 16.5, '/yearly-resolution Help me set my goals for 2027', 17.6] },
+  { from: 17.6, name: 'My 2027 goals', list: ['My 2027 goals', 'Install skill'], type: [23.6, 25.2, "Yes to 1 and 2. For 3, I skip when I'm tired.", 25.9], msgs: [
+    user(17.6, '/yearly-resolution Help me set my goals for 2027'),
+    say(18.4, 'Love that. No pressure to get this perfect, you can restart any time. How do you want to start?'),
+    opts(18.8, 20.4, 'Grill me', 'Let me tell you'),
+    say(21, '<strong>Exercise first.</strong> Three quick ones:'),
+    q(21.4, 1, 'What would you do? <em>Suggested: a class with a friend</em>'),
+    q(21.8, 2, 'How often, honestly? <em>Suggested: 8–12 times a month</em>'),
+    q(22.2, 3, 'What usually stops you? <small>(optional)</small>'),
+    user(25.9, "Yes to 1 and 2. For 3, I skip when I'm tired."),
+    say(26.8, 'Good to know. On a tired day, would a 15-minute walk still count?'),
+    opts(27.2, 28.6, 'Yes, that counts', 'No'),
+    say(29.2, 'Then exercise is clear. We’ll do the same for your other goals.'),
+    say(30.6, '<strong>Your 2027 plan</strong>'),
+    say(30.9, '<table><tr><th>Goal</th><th>Every month</th><th>By December</th></tr><tr><td>Savings</td><td>2,000–2,500</td><td>24,000–30,000</td></tr><tr><td>Exercise</td><td>8–12 classes</td><td>96–144 classes</td></tr><tr><td>Portfolio</td><td>Draw on Saturdays</td><td>12 pieces online by 30 June</td></tr><tr><td colspan="3">+ 4 more goals</td></tr></table>'),
+    say(35.6, 'Want to see it as a page? It’s private to you.'),
+    opts(36, 37.4, 'Vision board + Scorecard', 'Just one', 'Neither'),
+    done(38, 'Your board is ready.'),
+    say(45.8, 'Want me to check in with you?'),
+    opts(46.1, 47.6, 'Schedule monthly check-in', 'Weekly + monthly', 'No schedule'),
+    say(48.1, '1st of every month at 9:00 AM. Create it?'),
+    opts(48.4, 49.7, 'Yes, schedule it', 'Change time'),
+    done(50.2, 'Scheduled. I’ll come back on 1 February and ask how it’s going.')] },
+  { from: 52, name: 'February check-in', list: ['February check-in', 'My 2027 goals', 'Install skill'], sched: true, type: [53.6, 55.2, '10 workouts, saved 2,500, and 2 dinners with Mum.', 55.9], msgs: [
+    pill(52.2, 'Mon 1 February, 9:00 AM'), say(52.6, 'Hi Nina! How did January go? Rough numbers are fine.'),
+    user(55.9, '10 workouts, saved 2,500, and 2 dinners with Mum.'), say(56.6, 'Great start. I’ve updated your scorecard.')] },
+  { from: 61.2, name: 'March check-in', list: ['March check-in', 'February check-in', 'My 2027 goals', 'Install skill'], sched: true, msgs: [
+    pill(61.3, 'Mon 1 March, 9:00 AM'), say(61.5, 'Hi again! How did February go?'), user(62.4, 'Honestly, a slow month.'),
+    say(63.1, 'That happens. No catching up, we start from today.')] },
+  { from: 64.9, name: 'April check-in', list: ['April check-in', 'March check-in', 'February check-in', 'My 2027 goals', 'Install skill'], sched: true, msgs: [pill(64.9, 'Thu 1 April, 9:00 AM')] }
+];
+// The real board page, opened over the window: [open, close, which data, which view].
+const BOARDS = [[38.9, 45.2, 'start', 'vision'], [57.6, 60.9, 'january', 'scorecard'], [65.5, 99, 'march', 'scorecard']];
+// Cursor stops: [time, what to point at, click?]. It glides for up to 0.7 s before each stop.
+const POINTS = [[2.6, [1200, 760]], [4.4, '[data-s="0"] .code', 1], [5.6, [1500, 860]], [9.3, '[data-s="1"] .send', 1], [11.4, [700, 520]], [12.7, '[data-s="2"] .new', 1], [13.8, [1600, 860]], [17.4, '[data-s="3"] .send', 1],
+  [19, [1000, 860]], [20.4, '[data-on="20.4"]', 1], [22, [1500, 800]], [25.7, '[data-s="4"] .send', 1], [27, [1200, 860]], [28.6, '[data-on="28.6"]', 1], [30, [1650, 700]], [36.2, [1500, 860]], [37.4, '[data-on="37.4"]', 1], [38.8, [1760, 1000]],
+  [46.3, [1500, 860]], [47.6, '[data-on="47.6"]', 1], [48.5, [1200, 860]], [49.7, '[data-on="49.7"]', 1], [51, [1650, 700]], [55.7, '[data-s="5"] .send', 1], [57, [1760, 1000]], [99, [1760, 1000]]];
+
+const $ = s => document.querySelector(s), ease = x => { x = Math.min(1, Math.max(0, x)); return 1 - (1 - x) ** 3; };
+const frames = [];
+async function setup(pages) {
+  $('#scenes').innerHTML = SCENES.map((s, n) => {
+    const nav = NAV.map(([t, d], i) => `<div class="row${i === 0 ? ' new' : ''}${i === 0 && s.blank ? ' on' : ''}">${I(d)}${t}${s.sched && i === 5 ? ' · 1' : ''}</div>`).join('');
+    const list = s.list.length || s.group ? `<div class="group">My goals</div>` + s.list.map((x, i) => `<div class="row${i === 0 && !s.blank ? ' on' : ''}">${x}</div>`).join('') : '';
+    const chat = s.mode === 'chat';
+    return `<div class="scene" data-s="${n}"><div class="side"><div class="lights"><i style="background:#ed6a5e"></i><i style="background:#f4bf4f"></i><i style="background:#61c554"></i></div>
+      <div class="mode"><span class="${chat ? 'on' : ''}">${I('M12 4a8 8 0 1 1-4 15l-4 1 1-4a8 8 0 0 1 7-12')}</span><span class="code ${chat ? '' : 'on'}">${I('M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16')}</span></div>
+      <div class="nav">${nav}${list}</div><div class="me"><b>N</b>Nina</div></div><div class="main"><div class="name">${s.name}</div>` +
+      (s.blank ? `<div class="hello">What’s up next, Nina?</div><div class="box newbox"><div class="text"></div><span class="plus">+</span>${SEND}</div>${chat ? '' : `<div class="chips" style="left:190px;top:558px">${CHIPS}</div>`}`
+        : `<div class="chat">${s.msgs.map(m => `<div class="msg ${m.cls}"><div>${m.html}</div></div>`).join('')}</div><div class="box chatbox"><div class="text"></div>${SEND}</div><div class="chips" style="left:84px;bottom:16px">${CHIPS}</div>`) + '</div></div>';
+  }).join('');
+  await Promise.all(['400','500','600','700','800'].map(w => document.fonts.load(w + ' 32px Inter')).concat(document.fonts.load('66px Lora')));
+  document.querySelectorAll('.msg').forEach(m => m.dataset.h = m.offsetHeight);
+  await Promise.all(BOARDS.map(async ([, , key, view]) => {
+    const f = document.createElement('iframe');
+    $('#board').append(f);
+    await new Promise(r => { f.onload = r; f.srcdoc = pages[key]; });
+    const d = f.contentDocument;
+    await d.fonts.ready;
+    d.getElementById('tab-' + view).click(); d.activeElement.blur();
+    if (!('fit' in d.documentElement.dataset)) throw Error('board does not fit one screen');
+    frames.push(f);
+  }));
+}
+function draw(t) {
+  $('#intro').style.opacity = 1 - ease((t - INTRO + .3) / .4);
+  $('#outro').style.opacity = ease((t - OUTRO) / .4);
+  const n = STEPS.filter(s => t >= s[0]).length - 1, step = STEPS[Math.max(n, 0)];
+  $('#top b').textContent = Math.max(n, 0) + 1; $('#top h1').textContent = step[1];
+  const at = Math.max(0, SCENES.filter(s => t >= s.from).length - 1);
+  document.querySelectorAll('.scene').forEach((el, i) => {
+    el.style.display = i === at ? '' : 'none';
+    if (i !== at) return;
+    const s = SCENES[i], text = el.querySelector('.text'), [a, b, words, sent] = s.type || [99, 100, '', 100];
+    const typing = t >= a && t < sent;
+    text.className = 'text' + (typing ? '' : ' ph');
+    text.textContent = typing ? words.slice(0, Math.ceil((t - a) / (b - a) * words.length)) : s.blank || 'Reply';
+    el.querySelectorAll('.msg').forEach((m, k) => {
+      const p = ease((t - s.msgs[k].at) / .35);
+      m.style.height = m.dataset.h * p + 'px'; m.style.opacity = p;
+    });
+    el.querySelectorAll('[data-on]').forEach(x => x.classList.toggle('on', t >= +x.dataset.on));
+  });
+  const board = $('#board'), now = BOARDS.findIndex(b => t >= b[0] && t < b[1] + .3);
+  board.style.display = now < 0 ? 'none' : '';
+  if (now >= 0) {
+    const [open, close, , view] = BOARDS[now], p = Math.min(ease((t - open) / .45), 1 - ease((t - close) / .3));
+    board.style.opacity = p; board.style.transform = `scale(${.92 + .08 * p})`;
+    board.querySelector('.bar span').textContent = 'Nina’s 2027 · private page';
+    frames.forEach((f, i) => f.style.display = i === now ? '' : 'none');
+    // Tiles arrive one after another.
+    frames[now].contentDocument.querySelectorAll(view === 'vision' ? '.tile' : '.tot,.log').forEach((e, i) => {
+      const k = ease((t - open - .3 - i * .13) / .45);
+      e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 36}px) scale(${.94 + .06 * k})`;
+    });
+  }
+  const spot = w => { if (Array.isArray(w)) return w; const r = document.querySelector(w).getBoundingClientRect(); return r.width ? [r.x + r.width * .62, r.y + r.height * .6] : null; };
+  const i = Math.max(1, POINTS.findIndex(p => p[0] > t)), [t1, w1] = POINTS[i], to = spot(w1), from = spot(POINTS[i - 1][1]) || to || [1500, 860];
+  const span = Math.min(.7, t1 - POINTS[i - 1][0]), m = Math.min(1, Math.max(0, (t - t1 + span) / span)), k = m * m * (3 - 2 * m), end = to || from;
+  const click = POINTS.some(p => p[2] && Math.abs(t - p[0]) < .1);
+  const c = $('#cursor');
+  c.style.transform = `translate(${from[0] + (end[0] - from[0]) * k}px,${from[1] + (end[1] - from[1]) * k}px) scale(${click ? .82 : 1})`;
+  c.style.display = now >= 0 || t < INTRO || t > OUTRO ? 'none' : '';
+}
+</script></body></html>
