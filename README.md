@@ -1,47 +1,31 @@
 # Datayolk Skills
 
-Skill ฟรีสำหรับ Claude จาก [Datayolk](https://datayolk.net)
+Free skills for Claude, made by [Datayolk](https://datayolk.net).
 
-## Yearly Resolution: ตั้งเป้าหมายปีใหม่กับเพื่อนที่เข้าใจ
+## Table of contents
 
-เล่าให้ฟังว่าสิ้นปีอยากเห็นตัวเองเป็นยังไง หรือให้ Claude ช่วยถามจนเห็นภาพชัด แล้วได้เป้าหมายที่วัดได้ วิธีทำ และตารางติดตามกลับไป ไม่ต้องกังวลว่าจะทำไม่ถึง หลุดเมื่อไหร่ก็กลับมาเริ่มใหม่ได้ตลอด
+- [Skills](#skills)
+- [Directory](#directory)
+- [Install](#install)
+- [Questions and ideas](#questions-and-ideas)
 
-**Feature**
+## Skills
 
-- **เริ่มได้ 2 แบบ:** ให้ Claude ถาม หรือเล่าเรื่องปีที่อยากเห็นให้ฟัง
-- **เป้าหมาย 3 แบบ:** Project ที่มีวันเสร็จ, การใช้เวลา และการใช้เงิน
-- **ชัดเจนตามหลัก SMART:** คำถามที่เป็น Optional ข้ามได้
-- **มีกลยุทธ์ที่วัดผลได้:** รู้ว่าควรทำต่อ เปลี่ยนวิธี หรือทำให้เล็กลง
-- **Scoreboard หน้าเดียว:** ดูครบทุกเป้าหมายในตารางเดียว
-- **เช็คอินตามจังหวะของคุณ:** รายสัปดาห์ รายเดือน หรือไม่ตั้งเวลาเลยก็ได้
-- **รีวิว Resolution ที่มีอยู่แล้ว:** บอกว่าตรงไหนยังไม่ชัด และควรแก้อะไรก่อน
+| Skill | What it does |
+| --- | --- |
+| [**yearly-resolution**](plugins/yearly-resolution/README.md) | Set yearly goals with a friend who gets it, and schedule your check-ins |
 
-[อ่านรายละเอียดทุก Feature](plugins/yearly-resolution/README.md)
+## Directory
 
-### ติดตั้งใน Claude Desktop หรือ claude.ai
-
-1. เปิดหน้า **Plugins** (บางบัญชีอยู่ใน **Customize > Plugins**)
-2. กด **Add > Add marketplace** แล้ววางบรรทัดนี้
-
-   ```
-   Datayolk/skills
-   ```
-
-3. เลือก **yearly-resolution** แล้วกด **Add**
-4. เปิดแชทใหม่ แล้วพิมพ์
-
-   ```
-   ช่วยตั้งเป้าหมายปี 2027 หน่อย
-   ```
-
-### ติดตั้งใน Claude Code
-
-รันใน Terminal
-
-```bash
-claude plugin marketplace add Datayolk/skills && claude plugin install yearly-resolution@datayolk
+```
+plugins/
+└── yearly-resolution/    Yearly goals, scoreboard and check-ins
 ```
 
-### กลับมาเช็คอิน
+## Install
 
-เปิดแชทใหม่ แนบ Resolution ของคุณ แล้วพิมพ์ `เช็คอินเป้าหมายเดือนนี้หน่อย`
+Each skill's page has one message to paste into Claude Desktop. Start with [yearly-resolution](plugins/yearly-resolution/README.md#install-in-claude-desktop).
+
+## Questions and ideas
+
+Open an issue in this repository.

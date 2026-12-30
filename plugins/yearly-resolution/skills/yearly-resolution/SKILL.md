@@ -177,19 +177,21 @@ Monthly is the core. If only one survives, keep that one.
 
 ### Let them choose how to check in
 
-Scheduling is their choice, not a default. Some people like a nudge; for others it becomes one more thing to feel bad about. Once the resolution is written, ask which they want:
+Scheduling is their choice, not a default. Some people like a nudge; for others it becomes one more thing to feel bad about. Once the resolution is written and saved, ask which they want in the same reply, so the plan ends with an easy next step. Use the tappable question tool if there is one, with these as the options:
 
 | Choice | What you set up |
 | --- | --- |
-| **Monthly only** (suggest this first) | One reminder a month |
-| **Weekly and monthly** | Both reminders |
+| **Schedule monthly check-in** (suggest this first) | One reminder a month |
+| **Weekly + monthly** | Both reminders |
 | **Their own rhythm** | Whatever they describe |
 | **No schedule** | Nothing. Tell them they can come back any time and say "check in on my goals" |
 
-If they choose a schedule, ask for the day and time, and check their time zone. Then:
+If they choose a schedule, suggest a day and time they can accept or change, such as the 1st of every month at 9:00 AM, and check their time zone. Then:
 
-- With a scheduling or calendar tool, repeat back what you will create, and create it once they agree. Each reminder must work by itself, so include where the resolution is saved and the questions to ask.
-- Without one, give them reminder text to paste into their own calendar.
+- Prefer Claude's own scheduled tasks, and use a calendar tool if there are none. Repeat back what you will create, and create it once they agree. Each check-in starts a new session with no memory of this one, so its instructions must include where the resolution is saved, the questions to ask, and to use this skill.
+- For a task that runs on their computer, make sure the resolution is saved in a folder that task can open. Tell them once that it runs only while Claude Desktop is open and the computer is awake.
+- After creating it, confirm the day and time, and say where to pause or delete it.
+- With neither, give them reminder text to paste into their own calendar.
 - Never say a reminder exists unless you created it.
 
 They can change or stop it later. If they keep ignoring the check-ins, suggest fewer, not more.
