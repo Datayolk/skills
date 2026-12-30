@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test the yearly-resolution skill with real Claude runs.
+"""Test the new-year-resolution skill with real Claude runs.
 
 For maintainers only. Each run is a real model call on your own account.
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("--quick", action="store_true", help="main cases only, 1 run each")
-parser.add_argument("--plugin", type=Path, default=Path(__file__).resolve().parent.parent / "plugins/yearly-resolution")
+parser.add_argument("--plugin", type=Path, default=Path(__file__).resolve().parent.parent / "plugins/new-year-resolution")
 parser.add_argument("--model", help="model to test the skill with (default: your Claude Code default)")
 args = parser.parse_args()
 

@@ -13,19 +13,19 @@ Free skills for Claude, made by [Datayolk](https://datayolk.net).
 
 | Skill | What it does |
 | --- | --- |
-| [**yearly-resolution**](plugins/yearly-resolution/README.md) | Set yearly goals with a friend who gets it, and schedule your check-ins |
+| [**new-year-resolution**](plugins/new-year-resolution/README.md) | Set yearly goals with a friend who gets it, and schedule your check-ins |
 
 ## Directory
 
 ```
 plugins/
-└── yearly-resolution/    Yearly goals, scoreboard and check-ins
+└── new-year-resolution/    Yearly goals, scoreboard and check-ins
 scripts/                  For maintainers: tests the skill (test-skill.py), rebuilds the board preview, pictures and demo video
 ```
 
 ## Install
 
-Each skill's page has one message to paste into Claude Desktop. Start with [yearly-resolution](plugins/yearly-resolution/README.md#install-in-claude-desktop).
+Each skill's page has one message to paste into Claude Desktop. Start with [new-year-resolution](plugins/new-year-resolution/README.md#install-in-claude-desktop).
 
 ## Questions and ideas
 
