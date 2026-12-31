@@ -13,29 +13,42 @@ Set yearly goals with a friend who gets it. Tell Claude about the year you want,
 3. **Start a new session and type `/new-year-resolution`,** so Claude uses this skill and not another one
 4. **Try Grill mode,** or tell the story of your year
 5. **Get a plan** you can measure
-6. **See it as a [Vision board and Scorecard](#see-your-year-as-a-board)**
+6. **Pick a starter theme, [Tiles or Collage](#see-your-year-as-a-board),** and see your plan as a Vision board and Scorecard
 7. **Schedule your check-in**
 8. **Claude comes back** each time, asks how it's going, and updates your Scorecard
 
-![Walkthrough: switch to Claude Code, install with one message, type /new-year-resolution, answer questions in Grill mode, get a plan, see it as a vision board, schedule a monthly check-in, then Claude asks about progress and fills in the scorecard](../../assets/new-year-resolution-demo.gif)
+![Walkthrough: switch to Claude Code, install with one message, type /new-year-resolution, answer questions in Grill mode, get a plan, see the two starter themes, Tiles and Collage, and pick one, schedule a monthly check-in, then Claude asks about progress and fills in the scorecard](../../assets/new-year-resolution-demo.gif)
 
-[Watch it as a video](../../assets/new-year-resolution-demo.mp4) (73 seconds, no sound). The chat screens are illustrations with steps shortened. The board is a real one, and Nina is a made-up person.
+[Watch it as a video](../../assets/new-year-resolution-demo.mp4) (80 seconds, no sound). The chat screens are illustrations with steps shortened. The board is a real one, and Nina is a made-up person.
 
 ## See your year as a board
 
 Once your plan is saved, Claude can turn it into two views on one page. They fit however many goals you have, whether you count money, times, books or finished steps.
 
-**Vision board:** one tile per goal, with one big number and why it matters to you.
+- **Vision board:** one piece per goal, with one big number and why it matters to you.
+- **Scorecard:** where each goal is now, and how each month went. Teal met that month's share, coral didn't.
+
+Both views come in two starter themes. Pick one, and switch any time: your numbers stay the same.
+
+### Starter theme 1: Tiles
+
+Clean and bold. This is the default.
 
 ![Nina's vision board: seven tiles in aqua, teal, coral and blue with huge numbers, such as 24-30K saved this year and 8-12 classes a month](../../assets/new-year-resolution-vision-board.png)
 
-**Scorecard:** where each goal is now, and how each month went. Teal met that month's share, coral didn't.
+![Nina's scorecard after March in the Tiles theme: a total for each goal, then a month-by-month table in teal and coral](../../assets/new-year-resolution-scorecard.png)
 
-![Nina's scorecard after March: a total for each goal, then a month-by-month table in teal and coral](../../assets/new-year-resolution-scorecard.png)
+### Starter theme 2: Collage
+
+Bright and handmade, with a painted picture for each goal, or your own photos.
+
+![Nina's vision board in the Collage theme: painted pictures on torn paper with handwritten notes, such as a jar of coins for 24-30K saved and running shoes for 8-12 classes a month](../../assets/new-year-resolution-vision-board-collage.png)
+
+![Nina's scorecard after March in the Collage theme: torn paper cards with a small painting for each goal, then a month-by-month table in teal and light coral](../../assets/new-year-resolution-scorecard-collage.png)
 
 These are filled in for Nina, a made-up person. To try the page yourself, ask Claude `Show me an example board`, or download [`board-preview.html`](skills/new-year-resolution/assets/board-preview.html) and open it in a browser. Nothing extra to install.
 
-The headline font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (SIL Open Font License).
+The headline font is [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and the handwriting is [Mali](https://github.com/cadsondemak/Mali) (both SIL Open Font License). The collage pictures were made with an AI image model.
 
 ## Install in Claude Desktop
 
@@ -121,6 +134,7 @@ In a new session, type `/new-year-resolution` first, then your message. For exam
 | Check in | `Check in on my goals for this month` |
 | Fill in numbers from your apps | `Connect my calendar to my goal check-ins` |
 | See an example board | `Show me an example board` |
+| Change the look | `Switch my board to the Collage theme` |
 | Make a board | `Make a vision board and scorecard from my resolution` |
 
 Attach or paste your resolution for everything except setting new goals and seeing the example board.
@@ -177,7 +191,7 @@ You can see, pause or delete check-ins on the **Scheduled** page in Claude Deskt
 
 ### 7. A vision board and scorecard, if you want them
 
-After your plan is saved, Claude asks whether you want a **Vision board** (your goals and reasons as cards, with your own photos if you like), a **Scorecard** (each month against where you should be), both or neither. It makes a private page and saves a copy as an HTML file next to your plan. Each check-in updates it. If private pages aren't available on your account, you still get the file.
+After your plan is saved, Claude asks whether you want a **Vision board** (your goals and reasons in a Tiles or Collage theme, with your own photos if you like), a **Scorecard** (each month against where you should be), both or neither. It makes a private page and saves a copy as an HTML file next to your plan. Each check-in updates it. If private pages aren't available on your account, you still get the file.
 
 [See what they look like](#see-your-year-as-a-board).
 

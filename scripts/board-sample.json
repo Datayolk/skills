@@ -14,6 +14,7 @@
     {
       "name": "Savings",
       "type": "money",
+      "art": "money",
       "why": "Three months of rent, so I can say no to bad work.",
       "target": "24,000-30,000",
       "min": 24000,
@@ -29,6 +30,7 @@
     {
       "name": "Exercise",
       "type": "time",
+      "art": "move",
       "why": "I sleep better and my back stops hurting.",
       "target": "8-12 a month, 96-144 this year",
       "unit": "sessions",
@@ -45,6 +47,7 @@
     {
       "name": "Eating out",
       "type": "money",
+      "art": "cook",
       "big": "≤ 300",
       "note": "a month",
       "why": "Cooking at home pays for the savings.",
@@ -60,6 +63,7 @@
     {
       "name": "Dinner with Mum",
       "type": "time",
+      "art": "table",
       "big": "2",
       "note": "a month",
       "why": "She lights up when I cook.",
@@ -76,6 +80,7 @@
     {
       "name": "Illustration portfolio",
       "type": "project",
+      "art": "make",
       "why": "I want freelance work I choose myself.",
       "target": "Online by 30 June, 12 pieces",
       "milestones": [
@@ -101,6 +106,7 @@
     {
       "name": "Read for fun",
       "type": "count",
+      "art": "read",
       "big": "12",
       "note": "books",
       "why": "Less phone, more stories.",
@@ -117,6 +123,7 @@
     {
       "name": "Freelance income",
       "type": "money",
+      "art": "work",
       "big": "6,000",
       "note": "from drawing",
       "why": "Proof that someone will pay for my work.",

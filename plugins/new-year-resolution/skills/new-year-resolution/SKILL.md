@@ -167,9 +167,9 @@ Then:
 
 ## Offer a vision board and scorecard
 
-Both are optional. After saving, ask once which they want: **Vision board** (their goals and reasons as cards), **Scorecard** (each month's numbers against where they should be), **Both**, or **Neither**. Use the tappable question tool if there is one. Say before creating it that the page is saved privately in their Claude account, and that nobody else sees it unless they share it. With Neither, go straight to the check-in question.
+Both are optional. After saving, ask once which they want: **Vision board** (their goals and reasons as cards), **Scorecard** (each month's numbers against where they should be), **Both**, or **Neither**. If they want one, also ask which starter theme: **Tiles** (clean and bold) or **Collage** (painted pictures and handwriting). Use the tappable question tool if there is one. Say before creating it that the page is saved privately in their Claude account, and that nobody else sees it unless they share it. With Neither, go straight to the check-in question.
 
-If they want to see one first, show them `assets/board-preview.html`, an example with made-up data. Once they choose, follow `references/board.md`. The resolution and check-in log stay the source of truth; the page only shows them. The same applies when someone with an existing resolution asks for a board or scorecard: make it from what they wrote, and don't invent goals or numbers.
+If they want to see one first, show them `assets/board-preview.html`, an example with made-up data and both themes. Once they choose, follow `references/board.md`. The resolution and check-in log stay the source of truth; the page only shows them. The same applies when someone with an existing resolution asks for a board or scorecard: make it from what they wrote, and don't invent goals or numbers.
 
 ## The review system
 

@@ -37,6 +37,11 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 
 /* Example note: only in board-preview.html */
 .preview{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s5);padding:var(--s2) max(20px,calc((100vw - var(--w))/2));background:var(--ink);color:var(--white);font-size:15px}
+.looks{display:flex;gap:var(--s1)}
+.looks button{min-height:32px;padding:0 var(--s3);border-radius:99px;font-weight:700}
+.looks button:hover{background:var(--ink-2)}
+.looks button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+.looks button:focus-visible{outline-color:var(--white)}
 
 /* ---------- Vision board ---------- */
 :root header{padding:10px}
@@ -164,6 +169,112 @@ button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media (max-width:559px){.log tbody th{min-width:112px;max-width:112px}}
 
 [data-fit] #panel :is(h2,.why,.fact,li,th,td){overflow-wrap:normal}
+
+/* ---------- Collage theme: "theme": "collage" in the data block ----------
+ * Painted pictures on torn paper. The pictures and the handwriting font are in collage-pictures.html,
+ * which is added to the end of the file for this theme only. */
+:root[data-theme="collage"]{
+  --font-hand:"Mali Board",var(--thai),"Segoe Print","Bradley Hand",cursive;
+  --ink:#1c2a4a;--ink-2:#33436a;--paper:#fffaf0;
+  --sun:#ffd84d;--sky:#a5e4e6;--rose:#ffbab4;--leaf:#c1e592;--peach:#ffc685;--lilac:#dccdf7;
+  --foam:var(--paper);--mist:var(--sun);
+  --lift:drop-shadow(0 1px 1px rgb(28 42 74/.28)) drop-shadow(0 6px 8px rgb(28 42 74/.2));
+}
+[data-theme="collage"] body{background:var(--paper)}
+[data-theme="collage"] body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--paint) center/cover}
+[data-theme="collage"] :is(.c0,.c6){--bg:var(--sun);--on:var(--ink)}
+[data-theme="collage"] :is(.c1,.c7){--bg:var(--sky);--on:var(--ink)}
+[data-theme="collage"] .c2{--bg:var(--rose);--on:var(--ink)}
+[data-theme="collage"] .c3{--bg:var(--leaf);--on:var(--ink)}
+[data-theme="collage"] .c4{--bg:var(--peach);--on:var(--ink)}
+[data-theme="collage"] .c5{--bg:var(--lilac);--on:var(--ink)}
+[data-theme="collage"] .c8{--bg:var(--paper);--on:var(--ink)}
+[data-theme="collage"] .bento{gap:22px 18px;padding:10px 22px 22px}
+[data-theme="collage"] .tile{overflow:visible;background:none;border-radius:0;padding:0 0 10px;min-height:0;z-index:var(--z,1)}
+[data-theme="collage"] :is(.pic,.tile img){flex:1 1 210px;min-height:210px;height:auto;width:auto;max-width:none;margin:0;border:7px solid var(--white);background:var(--white) 50% 30%/cover;transform:rotate(var(--r1,-1.6deg));filter:url(#torn) var(--lift)}
+[data-theme="collage"] .tile img{object-fit:cover;width:100%}
+[data-theme="collage"] .slip{position:relative;z-index:1;isolation:isolate;align-self:var(--side,flex-start);max-width:96%;margin:-34px 8px 0;padding:calc(10px*var(--k,1)) 18px calc(12px*var(--k,1));color:var(--on);transform:rotate(var(--r2,1deg))}
+[data-theme="collage"] .slip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);filter:url(#torn) var(--lift)}
+/* Washi tape */
+[data-theme="collage"] .tape::before{content:"";position:absolute;z-index:2;top:-9px;left:var(--tape,12%);width:84px;height:24px;transform:rotate(-7deg);opacity:.9;
+  background:radial-gradient(circle at 6px 6px,var(--white) 2px,transparent 2.5px) 0 0/12px 12px,var(--tint,var(--coral))}
+[data-theme="collage"] .tile .kick{max-width:none;font:600 calc(17px*var(--k,1))/1.3 var(--font-hand);letter-spacing:0;text-transform:none}
+[data-theme="collage"] .tile .big{margin:0;padding:0;--cap:64px;font-size:calc(clamp(32px,calc(130cqw/var(--len)),var(--cap)*var(--k,1))*var(--b,1));line-height:1}
+[data-theme="collage"] .tile .big.words{font:800 calc(clamp(24px,9cqw,40px)*var(--b,1))/1.1 var(--font-display)}
+[data-theme="collage"] .tile :is(.sub,.why){font-family:var(--font-hand);font-weight:600;margin-top:calc(3px*var(--k,1))}
+[data-theme="collage"] .tile .sub{font-size:calc(18px*var(--k,1))}
+[data-theme="collage"] .tile .why{font-size:calc(16px*var(--k,1))}
+[data-theme="collage"] .dots{gap:5px;margin:calc(8px*var(--k,1)) 0 2px;padding:0;grid-template-columns:repeat(12,minmax(0,18px))}
+[data-theme="collage"] .dots i{border-radius:50%;border-width:1.5px}
+[data-theme="collage"] .miles{gap:0;margin:calc(4px*var(--k,1)) 0 0}
+[data-theme="collage"] .miles li{background:none;color:inherit;border-radius:0;padding:calc(3px*var(--k,1)) 0;border-top:1.5px dashed color-mix(in srgb,var(--on) 45%,transparent);font:600 calc(15px*var(--k,1))/1.35 var(--font-hand)}
+[data-theme="collage"] .miles span:last-child{font:inherit}
+/* The year, cut from paper, over the big painting */
+[data-theme="collage"] .hero{--z:2}
+[data-theme="collage"] .hero .pic{flex:1 1 380px;min-height:380px}
+[data-theme="collage"] .tile.hero h1{position:absolute;font-family:var(--font-display);font-stretch:75%;z-index:3;top:-6px;left:2%;right:2%;margin:0;padding:0;font-size:calc(min(36cqw,200px)*var(--b,1));line-height:.9;letter-spacing:0;text-align:center}
+[data-theme="collage"] h1 .owner{display:table;position:relative;z-index:1;isolation:isolate;padding:.15em .6em .2em;transform:rotate(-3deg)}
+[data-theme="collage"] .tile h1 .owner{margin:0 0 -.02em 2%;font:600 calc(clamp(20px,7.5cqw,34px)*var(--b,1))/1.25 var(--font-hand)}
+[data-theme="collage"] h1 .owner::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--white);filter:url(#torn) var(--lift)}
+[data-theme="collage"] .digits{display:block;filter:drop-shadow(0 2px 1px rgb(28 42 74/.35)) drop-shadow(0 6px 7px rgb(28 42 74/.25));white-space:nowrap}
+[data-theme="collage"] h1 .digits i{display:inline-block;font-style:normal;color:var(--cut);-webkit-text-stroke:.05em var(--white);paint-order:stroke fill;transform:rotate(var(--r)) translateY(var(--y))}
+[data-theme="collage"] .hero .slip{align-self:flex-end;--bg:var(--white)}
+[data-theme="collage"] .hero .sub{font-size:calc(20px*var(--k,1));margin:0;line-height:1.35}
+/* A small empty frame, where the grid has a corner to spare */
+[data-theme="collage"] .room{display:none}
+[data-theme="collage"] .room p{margin:auto;padding:var(--s2);text-align:center;font:600 calc(18px*var(--k,1))/1.3 var(--font-hand);text-wrap:balance}
+[data-theme="collage"] #page:has(.sheet){background:rgb(255 250 240/.72)}
+[data-theme="collage"] .sheet{background:none}
+[data-theme="collage"] .sheet h1{display:inline-flex;align-items:center;gap:.2em;font-size:56px;letter-spacing:0;font-stretch:75%}
+[data-theme="collage"] .sheet h1 .owner{font:600 .55em/1.3 var(--font-hand)}
+[data-theme="collage"] .sheet :is(.stamp,.kick){font:600 16px/1.4 var(--font-hand);letter-spacing:0;text-transform:none}
+[data-theme="collage"] .totals{gap:16px}
+[data-theme="collage"] :is(.tot,.log){position:relative;isolation:isolate;background:none;border-radius:0}
+[data-theme="collage"] :is(.tot,.log)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg,var(--white));filter:url(#torn) var(--lift)}
+[data-theme="collage"] .tot{transform:rotate(var(--r2,0deg))}
+[data-theme="collage"] .tot h2{font-family:var(--font-hand);font-weight:600;padding-right:78px}
+[data-theme="collage"] .tot :is(.sum,.fact){font-family:var(--font-hand);font-weight:600}
+[data-theme="collage"] .tot .state{font-weight:600}
+[data-theme="collage"] .tot.say{font-family:var(--font-hand);font-weight:600}
+[data-theme="collage"] .tot :is(.pic,img){position:absolute;top:-8px;right:10px;width:78px;height:78px;min-height:0;border:5px solid var(--white);background-size:cover;transform:rotate(var(--r1));filter:var(--lift)}
+[data-theme="collage"] .log{--bg:var(--white);margin-top:16px}
+[data-theme="collage"] .log table{font:600 15px/1.35 var(--font-hand)}
+[data-theme="collage"] .key{font-family:var(--font-hand);font-weight:600}
+[data-theme="collage"] .log td{background:#f0ead9}
+[data-theme="collage"] .log .hit,[data-theme="collage"] .key .hit{background:var(--teal)}
+[data-theme="collage"] .log .miss,[data-theme="collage"] .key .miss{background:var(--rose);color:var(--ink)}
+[data-theme="collage"] .log .all{background:var(--ink)}
+@media (min-width:1000px){
+  [data-theme="collage"] .slip{max-width:94%}
+  [data-theme="collage"] .tile.tall .big{--cap:88px}
+  /* One-row places: picture on the left, note on the right */
+  [data-theme="collage"] .flat{flex-direction:row;align-items:center}
+  [data-theme="collage"] .flat :is(.pic,img){flex:0 0 44%;width:44%;align-self:stretch;min-height:0}
+  [data-theme="collage"] .flat .slip{flex:0 1 auto;align-self:center;margin:0 0 0 -26px;max-width:62%}
+  [data-theme="collage"] .flat .big{font-size:calc(clamp(28px,calc(88cqw/var(--len)),var(--cap)*var(--k,1))*var(--b,1))}
+  /* Two rows high and extra wide */
+  [data-theme="collage"] .flat.tall :is(.pic,img){flex-basis:54%;width:54%}
+  [data-theme="collage"] .flat.tall .slip{margin-left:-48px;max-width:54%}
+  [data-theme="collage"] .flat.tall .big{--cap:104px}
+  [data-theme="collage"] .bento[data-n="7"]{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:"t t t t t a a a b b b b" "t t t t t a a a c c d d" "e e e e f f f f c c d d" "e e e e g g g g g x x x"}
+  [data-theme="collage"] .bento[data-n="7"] .room{display:flex;grid-area:x;margin:4px 12px;border:13px solid #f5bd1f;outline:2px solid #d99a08;outline-offset:-9px;background:var(--paper);transform:rotate(2.5deg);filter:var(--lift)}
+}
+[data-theme="collage"][data-fit] .bento{padding:8px 24px min(18px,1.6svh);row-gap:min(22px,2.4svh)}
+[data-theme="collage"][data-fit] .lean :is(.pic,img){min-height:56px}
+[data-theme="collage"][data-fit] .lean .slip :is(.big:not(.words),.big:not(.words)+.sub){display:inline-block;margin-right:.35em}
+[data-theme="collage"][data-fit] .tile{padding:0 0 10px}
+[data-theme="collage"][data-fit] .tile :is(.pic,img){flex-basis:0;min-height:90px;margin:0}
+[data-theme="collage"][data-fit] .hero .pic{min-height:200px}
+[data-theme="collage"][data-fit] .flat{padding:min(9px,1svh) 0}
+[data-theme="collage"][data-fit] .flat :is(.pic,img){flex-basis:44%;min-height:0;height:auto}
+[data-theme="collage"][data-fit] .flat.tall :is(.pic,img){flex-basis:54%}
+[data-theme="collage"][data-fit] .miles{margin-top:var(--s1)}
+[data-theme="collage"]:lang(th) .tile :is(.kick,.sub,.why,.owner,li){line-height:1.5}
+:root[data-theme="collage"]:lang(th) .tile.hero h1{font-size:calc(min(36cqw,200px)*var(--b,1));font-stretch:75%;line-height:.9}
+:root[data-theme="collage"]:lang(th) h1 .digits{font-stretch:75%}
+[data-theme="collage"] .tabs button[aria-selected="false"]{box-shadow:inset 0 0 0 1.5px rgb(28 42 74/.3)}
+:root[data-theme="collage"][data-fit] .tile.hero h1,:root[data-theme="collage"][data-fit]:lang(th) .tile.hero h1{font-size:calc(min(36cqw,200px,23svh)*var(--b,1))}
+@media print{[data-theme="collage"] *{print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -191,12 +302,14 @@ const L = Object.assign({
   notStarted: 'No check-in yet', missing: 'Some months not recorded', done: 'Done',
   soFar: 'so far', shouldBe: 'should be at', limit: 'limit so far',
   updated: 'Updated', empty: 'No goals yet',
-  log: 'Month by month', met: 'Met that month’s share', missed: 'Not met', blank: 'not recorded'
+  log: 'Month by month', met: 'Met that month’s share', missed: 'Not met', blank: 'not recorded', room: 'Room for surprises'
 }, data.labels);
 const lang = data.locale || 'en';
 const goals = data.goals || [];
 const through = data.throughMonth || 0;
 const root = document.documentElement;
+function wear(name) { if (name === 'collage') root.dataset.theme = name; else delete root.dataset.theme; }
+wear(data.theme);
 const num = v => typeof v === 'number' && isFinite(v);
 const fmt = v => (Math.round(v * 10) / 10).toLocaleString(lang);
 const short = v => new Intl.NumberFormat(lang, v >= 1000 ? { notation: 'compact', maximumSignificantDigits: 3 } : { maximumFractionDigits: 1 }).format(v);
@@ -276,8 +389,53 @@ function place() {
   open.filter(o => !Object.values(at).includes(o)).forEach(o => take(left[0], o));
   return at;
 }
+/* ---------- Collage theme ---------- */
+// The painted pictures. A goal picks one with "art"; without it, its type decides.
+const ART = ['money', 'move', 'cook', 'table', 'make', 'read', 'work', 'learn', 'travel', 'home', 'rest', 'grow'];
+const art = g => ART.includes(g.art) ? g.art : { money: 'money', project: 'make' }[g.type] || 'grow';
+const style = (e, vars) => { for (const k in vars) e.style.setProperty(k, vars[k]); return e; };
+// Two-row places that are wider than they are tall, by number of goals.
+const WIDE = { 2: '01', 3: '2', 4: '23', 5: '34' };
+function cutTitle() {
+  const title = String(data.title || ''), year = String(data.year || '');
+  // "Nina's 2027" becomes a "Nina's" label and a cut-paper year. Any other title stays whole on the label.
+  const owner = year && title.endsWith(year) ? title.slice(0, -year.length).trim() : title;
+  const cuts = ['#ef5b4c', '#f7b500', '#18a0a8', '#3f9b46'], turn = [-7, 4, -3, 6], drop = ['.03em', '-.02em', '.02em', '-.01em'];
+  const digits = h('span', 'digits', ...[...year].map((d, i) => style(h('i', '', d), { '--cut': cuts[i % 4], '--r': turn[i % 4] + 'deg', '--y': drop[i % 4] })));
+  const name = h('h1', '', h('span', 'sr', title));
+  if (owner) { const o = h('span', 'owner', owner); o.setAttribute('aria-hidden', 'true'); name.append(o); }
+  digits.setAttribute('aria-hidden', 'true'); name.append(digits);
+  return name;
+}
+// Rough paper edges
+const torn = () => svg('svg', { width: 0, height: 0, 'aria-hidden': 'true', style: 'position:absolute' }, svg('filter', { id: 'torn', x: '-5%', y: '-5%', width: '110%', height: '110%' },
+    svg('feTurbulence', { type: 'fractalNoise', baseFrequency: '.045', numOctaves: 4, seed: 7, result: 'n' }), svg('feDisplacementMap', { in: 'SourceGraphic', in2: 'n', scale: 9, xChannelSelector: 'R', yChannelSelector: 'G' })));
+const tilt = i => ({ '--r1': [-1.8, 1.6, -1.1, 2.1, -2.2][i % 5] + 'deg', '--r2': [1.4, -1.5, 1.8, -1, 1.1][i % 5] + 'deg' });
+function collage() {
+  const at = place(), name = cutTitle();
+  const hero = h('section', 'tile hero', h('div', 'pic art-window'), name, data.line && h('div', 'slip', h('p', 'sub', data.line)));
+  const room = h('aside', 'room', h('p', '', L.room));
+  const tints = ['#18a0a8', '#ef5b4c', '#3f9b46', '#f7b500'];
+  const cards = goals.map((g, i) => {
+    const [big, note] = headline(g), slot = at[i], kind = slot ? slot.kind : 'T', r = measure(g);
+    const extra = kind !== 'T' ? null
+      : r.project ? r.steps.length > 0 && h('ul', 'miles', ...r.steps.slice(0, 4).map(m => h('li', '', h('span', '', (m.done ? '✓ ' : '') + m.label), h('span', '', m.done ? L.done : m.due ? day(m.due) : ''))))
+      : h('div', 'dots', ...r.months.map(v => h('i', v === null ? '' : 'on')));
+    const text = big && style(h('p', 'big', big), { '--len': Math.max(big.length, 3) });
+    const t = h('article', 'tile c' + i % 8 + (kind === 'T' ? ' tall' : '') + (kind === 'F' || slot && (WIDE[goals.length] || '').includes(slot.s) ? ' flat' : '') + (i % 2 ? '' : ' tape'), photo(g) || h('div', 'pic art-' + art(g)),
+      h('div', 'slip', h('h2', big ? 'kick' : 'big words', g.name), text, note && h('p', 'sub', note), g.why && h('p', 'why', g.why), extra));
+    style(t, { ...tilt(i), '--side': ['flex-start', 'flex-end', 'center'][i % 3], '--z': 1 + i % 3, '--tint': tints[i % 4], '--tape': kind === 'F' ? '6%' : ['10%', '58%', '34%'][i % 3] });
+    if (slot) t.style.setProperty('--at', 'abcdefgh'[slot.s]);
+    return t;
+  });
+  const box = h('div', 'bento', hero, room, ...cards);
+  if (SLOTS[goals.length]) box.dataset.n = goals.length;
+  if (goals.length % 2 === 0) box.dataset.odd = '';
+  return [torn(), box];
+}
 const RENDER = {
   vision() {
+    if (root.dataset.theme) return collage();
     const at = place(), shape = b => h('i', 'shape' + (b ? ' burst' : ''));
     const box = h('div', 'bento', h('section', 'tile hero c8', shape(false), h('h1', '', h('span', '', data.title + ' '), L.vision), data.line && h('p', 'sub', data.line)),
       ...goals.map((g, i) => {
@@ -301,10 +459,12 @@ const RENDER = {
     const cards = all.map(([g, r], i) => {
       const goal = r.project ? r.steps.length : r.goal, now = r.project ? r.done : r.total;
       const fill = h('i'); fill.style.width = (goal > 0 ? Math.min(100, now / goal * 100) : 0) + '%';
-      return h('section', 'tot c' + i % 8, h('h2', '', g.name),
+      const card = h('section', 'tot c' + i % 8, h('h2', '', g.name),
         h('p', 'sum', h('b', '', r.project ? String(r.done) : r.big), num(goal) && '/ ' + fmt(goal) + (r.unit || '')),
         num(goal) && h('div', 'meter', fill),
         h('p', 'fact', h('span', 'state', L[r.state]), r.plan && h('span', '', r.plan)));
+      if (root.dataset.theme) { card.prepend(photo(g) || h('div', 'pic art-' + art(g))); style(card, { '--r1': (i % 2 ? 5 : -4) + 'deg', '--r2': [-.6, .5, -.4, .7][i % 4] + 'deg' }); }
+      return card;
     });
     if (rest && data.line) { const s = h('p', 'tot say c8', data.line); s.style.setProperty('--rest', rest); cards.push(s); }
     const cell = (v, state, cls) => h('td', state ? (state === 'met' ? 'hit' : 'miss') : cls, v, state && h('span', 'sr', ', ' + L[state]));
@@ -323,9 +483,9 @@ const RENDER = {
     scroll.tabIndex = 0; scroll.setAttribute('role', 'region'); scroll.setAttribute('aria-label', L.log);
     const grid = h('div', 'totals', ...cards);
     if (goals.length % 2) grid.dataset.odd = '';
-    return [h('div', 'sheet', h('p', 'kick', L.scorecard), h('h1', '', data.title), data.updated && h('p', 'stamp', L.updated + ' ' + data.updated), grid,
+    return [root.dataset.theme && torn(), h('div', 'sheet', h('p', 'kick', L.scorecard), root.dataset.theme ? cutTitle() : h('h1', '', data.title), data.updated && h('p', 'stamp', L.updated + ' ' + data.updated), grid,
       h('section', 'log', h('h2', 'kick', L.log), scroll,
-        h('p', 'key', h('span', '', h('i', 'hit'), L.met), h('span', '', h('i', 'miss'), L.missed), h('span', '', '– ' + L.blank))))];
+        h('p', 'key', h('span', '', h('i', 'hit'), L.met), h('span', '', h('i', 'miss'), L.missed), h('span', '', '– ' + L.blank))))].filter(Boolean);
   }
 };
 
@@ -386,16 +546,26 @@ function draw(focusTab) {
   const body = h('div', '', panel);
   if (views.length > 1) { body.setAttribute('role', 'tabpanel'); body.setAttribute('aria-labelledby', 'tab-' + view); }
   document.getElementById('page').replaceChildren(...[head, body].filter(Boolean));
-  if (data.preview) document.getElementById('preview').replaceChildren(h('p', 'preview', data.preview));
+  if (data.preview) {
+    const pick = (name, text) => {
+      const b = h('button', '', text);
+      b.type = 'button'; b.setAttribute('aria-pressed', String((root.dataset.theme || 'tiles') === name));
+      b.onclick = () => { wear(name); draw(); document.querySelector('.preview [aria-pressed="true"]').focus({ preventScroll: true }); };
+      return b;
+    };
+    document.getElementById('preview').replaceChildren(h('div', 'preview', h('p', '', data.preview), h('div', 'looks', pick('tiles', 'Tiles'), pick('collage', 'Collage'))));
+  }
   fit();
   if (focusTab) document.getElementById('tab-' + view).focus({ preventScroll: true });
 }
 function go(v) { view = v; draw(true); }
-// board-preview.html#scorecard opens that view directly.
+// board-preview.html#scorecard opens that view directly, and #collage that theme.
+if (data.preview && location.hash === '#collage') wear('collage');
 if (data.preview && views.includes(location.hash.slice(1))) view = location.hash.slice(1);
 draw();
 addEventListener('resize', fit);
 document.fonts.ready.then(fit);
+document.fonts.addEventListener('loadingdone', fit);
 </script>
 <!-- The headline font. Nothing below here needs reading or editing.
      Bricolage Grotesque, a subset. Copyright 2022 The Bricolage Grotesque Project Authors

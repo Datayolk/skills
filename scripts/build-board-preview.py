@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Rebuild board-preview.html from the board template and the sample data.
+"""Rebuild board-preview.html from the board template, the collage pictures and the sample data.
 
 For maintainers only: this is not part of the plugin, and the board needs no Python.
-Run after changing the template: python3 scripts/build-board-preview.py
+Run after changing any of them: python3 scripts/build-board-preview.py
 """
 import json
 import re
@@ -23,5 +23,7 @@ page, count = re.subn(
 )
 if count != 1:
     raise SystemExit("Data block not found in board-template.html")
+# The preview can switch themes, so it carries the collage pictures too.
+page += (assets / "collage-pictures.html").read_text(encoding="utf-8")
 (assets / "board-preview.html").write_text(page, encoding="utf-8")
 print("Wrote", assets / "board-preview.html")
